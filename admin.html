@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIDE Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#14382b;--g2:#1f4d3a;--cream:#f4eedd;--ivory:#fffdf7;--o:#c2561a;--o2:#a84613;--ink:#1d2a24;--mut:#6b7a72;--line:#e6dfcc;--ok:#2f7d4f;--bad:#b3261e;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.5}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+/* gate */
+#gate{position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,var(--g2),var(--g));display:grid;place-items:center;z-index:100;padding:20px}
+.gbox{background:var(--ivory);border-radius:20px;padding:34px;max-width:400px;width:100%;box-shadow:0 30px 80px #0006;animation:up .5s}
+.gbox h1{font-size:34px;color:var(--g)}.gbox p{color:var(--mut);margin:6px 0 16px}
+.warn{background:#fff3e6;border:1px solid #f0cfa8;color:#7a3b0c;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:14px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* layout */
+#app{display:flex;min-height:100vh}
+aside{width:250px;background:var(--g);color:#e9efe9;display:flex;flex-direction:column;transition:width .25s;position:sticky;top:0;height:100vh;z-index:40}
+.logo{display:flex;align-items:center;gap:10px;padding:20px 18px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;letter-spacing:3px;color:#fff}
+.logo .mk{width:38px;height:38px;border-radius:10px;background:var(--o);display:grid;place-items:center;font-size:20px;letter-spacing:0;overflow:hidden;flex:none}
+.logo .mk img{width:100%;height:100%;object-fit:cover}
+nav{flex:1;padding:6px 10px;overflow:auto}
+nav button{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;color:#cfdcd2;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left;margin-bottom:2px;transition:.2s;white-space:nowrap}
+nav button:hover{background:#ffffff14}nav button.on{background:var(--o);color:#fff}
+.prof{padding:14px;border-top:1px solid #ffffff22;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
+.av{width:36px;height:36px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:600;flex:none}
+.prof button{margin-left:auto;background:#ffffff18;border:0;color:#fff;border-radius:8px;padding:7px;cursor:pointer}
+body.col aside{width:72px}body.col .lbl,body.col .prof div.t{display:none}body.col .logo{padding:20px 17px}
+main{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:16px 26px;background:var(--ivory);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top h2{font-size:28px;color:var(--g);flex:1}
+.ib{background:none;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;display:grid;place-items:center;background:#fff}
+#burger{display:none}
+#view{padding:26px;animation:up .35s}
+/* ui */
+.btn{display:inline-flex;gap:8px;align-items:center;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:500;background:var(--o);color:#fff;transition:.2s}
+.btn:hover{background:var(--o2);transform:translateY(-1px)}
+.btn.g{background:var(--g)}.btn.g:hover{background:var(--g2)}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.l:hover{background:var(--cream)}
+.btn.d{background:var(--bad)}.btn.s{padding:6px 10px;font-size:12.5px}
+.card{background:var(--ivory);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.card h3{font-size:24px;color:var(--g);margin-bottom:12px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat{display:flex;gap:14px;align-items:center;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:.2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 24px #14382b18}
+.stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--g);color:#fff}
+.stat b{font-size:28px;font-family:'Cormorant Garamond',serif;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:12.5px}
+label{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--o);box-shadow:0 0 0 3px #c2561a22}
+input[type=checkbox]{width:auto}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.bar>*{flex:1;min-width:140px}.bar .btn{flex:none}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:hover td{background:#f4eedd66}
+.tw{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500;background:#e7efe9;color:var(--g)}
+.pill.no{background:#f6dcd9;color:var(--bad)}.pill.or{background:#fbe6d6;color:var(--o2)}
+.thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--cream);display:grid;place-items:center;color:var(--mut)}
+.mi{display:flex;gap:12px;align-items:center}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}.empty .i{width:40px;height:40px;opacity:.5;margin-bottom:8px}
+/* modal/toast */
+#modal{position:fixed;inset:0;background:#0a1d1599;display:none;place-items:center;z-index:90;padding:16px;overflow:auto}
+#modal.on{display:grid}
+.mbox{background:var(--ivory);border-radius:18px;max-width:640px;width:100%;padding:26px;animation:up .3s;max-height:92vh;overflow:auto}
+.mbox h3{font-size:28px;color:var(--g);margin-bottom:6px}
+.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:200;display:grid;gap:8px}
+.toast{background:var(--g);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 24px #0004;animation:up .3s;max-width:320px}.toast.e{background:var(--bad)}
+.prev{width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px dashed var(--line);background:var(--cream)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.gal div{position:relative}.gal img{width:100%;height:90px;object-fit:cover;border-radius:10px}
+.gal button{position:absolute;top:4px;right:4px;border:0;background:#000a;color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.bars div.b{display:flex;align-items:center;gap:10px;margin:8px 0}.bars .t{flex:1;height:10px;background:var(--cream);border-radius:9px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--o);border-radius:9px;transition:width .8s}
+.donut{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}.donut span{width:76px;height:76px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700}
+.wa{background:#e7ffdb;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:13.5px;border:1px solid #c9ecb4}
+.skel{height:80px;border-radius:14px;background:linear-gradient(90deg,#eadfc6,#f7f0df,#eadfc6);background-size:200%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200%}}
+.cards{display:none}
+@media(max-width:860px){
+aside{position:fixed;left:0;transform:translateX(-100%);width:260px!important;transition:transform .25s}body.mob aside{transform:none}
+body.col .lbl,body.col .prof div.t{display:initial}#burger{display:grid}#view{padding:16px}.top{padding:12px 16px}.row{grid-template-columns:1fr}
+.tw.rt table,.tw.rt thead{display:none}.cards{display:grid;gap:10px}
+.mc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate"><div class="gbox">
+<h1 class="serif">MIDE Admin</h1>
+<p id="gmsg"></p>
+<label>Passcode</label><input id="gp" type="password" autocomplete="off">
+<div id="gc"><label>Confirm passcode</label><input id="gp2" type="password" autocomplete="off"></div>
+<button class="btn g" style="width:100%;justify-content:center;margin-top:16px" id="gbtn"></button>
+<div class="warn"><b>Not secure authentication.</b> This passcode screen only runs in your browser and only keeps casual visitors out. Anyone who can open the page or the browser's developer tools can bypass it. Use Supabase Auth with row-level security before going live.</div>
+</div></div>
+
+<div id="app" class="hide">
+<aside>
+<div class="logo"><div class="mk" id="lg">M</div><span class="lbl" id="lname">MIDE</span></div>
+<nav id="nav"></nav>
+<div class="prof"><div class="av">A</div><div class="t"><div style="font-weight:600">Admin</div><div style="font-size:12px;opacity:.7">Local session</div></div><button data-a="lock" title="Lock screen" id="lockb"></button></div>
+</aside>
+<main>
+<div class="top"><button class="ib" id="burger" data-a="mob"></button><button class="ib hide" id="colb" data-a="col"></button><h2 id="ttl"></h2><button class="btn l s" data-a="openSite" id="opb"></button></div>
+<div id="view"></div>
+</main>
+</div>
+<div id="modal"></div><div id="toasts"></div>
+
+<script>
+const K={menu:'mide_menu',settings:'mide_settings',content:'mide_content',orders:'mide_orders',cart:'mide_cart'};
+const AUTH='mide_admin_auth';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const naira=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const P={
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+utensils:'<path d="M3 2v7a3 3 0 0 0 3 3v10M9 2v7a3 3 0 0 1-3 3M6 2v7M19 2c-2 2-3 5-3 8h3v12"/>',
+bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/>',
+store:'<path d="M3 9l1-5h16l1 5M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/>',
+eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',
+star:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ul:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+panel:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
+
+/* ---------- storage ---------- */
+const DEF_SET={name:'MIDE',logo:'',phone:'',whatsapp:'',email:'',location:'',hours:'',instagram:'',facebook:'',tiktok:''};
+const DEF_CON={heroTitle:'',heroText:'',heroImage:'',about:'',gallery:[],why:[],contact:{phone:'',email:'',address:'',mapLink:''},location:'',social:{instagram:'',facebook:'',tiktok:''},footer:''};
+const SEED=[['Jollof Rice & Chicken',3500,'Rice'],['Fried Rice & Chicken',3500,'Rice'],['Loaded Pasta & Chicken',3500,'Pasta'],['Loaded Pasta & Turkey',6000,'Pasta'],['Rice & Local Stew (Pomo & Egg)',1500,'Local Dishes'],['Swallow & Soup of Choice',2000,'Local Dishes'],['Yam & Egg Sauce',2000,'Local Dishes'],['Rice & Sauce with Chicken',2500,'Rice'],['Village/Native Rice with Fried Fish',3000,'Local Dishes']];
+function load(k,def){try{const r=localStorage.getItem(k);if(r===null)return def;const v=JSON.parse(r);return v??def}catch{return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Could not save: browser storage is full. Use smaller images or remove some.','e');return false}}
+function seed(){ // only writes when a key has never existed; never overwrites
+ if(localStorage.getItem(K.menu)===null)save(K.menu,SEED.map(([name,price,category],i)=>({id:'m_seed'+(i+1),name,description:'',price,category,image:'',available:true,featured:false})));
+ if(localStorage.getItem(K.settings)===null)save(K.settings,DEF_SET);
+ if(localStorage.getItem(K.content)===null)save(K.content,DEF_CON);
+ if(localStorage.getItem(K.orders)===null)save(K.orders,[]);
+}
+const getMenu=()=>{const m=load(K.menu,[]);return Array.isArray(m)?m:[]};
+const getOrders=()=>{const m=load(K.orders,[]);return Array.isArray(m)?m:[]};
+const getSet=()=>({...DEF_SET,...load(K.settings,{})});
+const getCon=()=>{const c=load(K.content,{});return {...DEF_CON,...c,contact:{...DEF_CON.contact,...(c.contact||{})},social:{...DEF_CON.social,...(c.social||{})},gallery:c.gallery||[],why:c.why||[]}};
+
+/* ---------- helpers ---------- */
+function toast(m,t){const d=document.createElement('div');d.className='toast '+(t||'');d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3500)}
+function modal(h){$('#modal').innerHTML=`<div class="mbox">${h}</div>`;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
+function confirmBox(msg,label='Delete'){return new Promise(r=>{modal(`<h3>Please confirm</h3><p>${esc(msg)}</p><div class="mf"><button class="btn l" id="cn">Cancel</button><button class="btn d" id="cy">${esc(label)}</button></div>`);$('#cn').onclick=()=>{closeM();r(false)};$('#cy').onclick=()=>{closeM();r(true)}})}
+function readImg(file,max=900){return new Promise((res,rej)=>{if(!file||!file.type.startsWith('image/'))return rej('Please choose an image file.');const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>rej('Could not read that image.');im.src=fr.result};fr.onerror=()=>rej('Could not read that file.');fr.readAsDataURL(file)})}
+const waNum=s=>String(s||'').replace(/\D/g,'').replace(/^00/,'');
+const validWa=s=>/^[1-9]\d{7,14}$/.test(s);
+const fmtDate=t=>new Date(t).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'});
+const STAT=['Pending','Confirmed','Preparing','Ready','Delivered','Cancelled'];
+const pillCls=s=>s==='Cancelled'?'no':(s==='Delivered'?'':'or');
+async function hash(s){const t='mide|'+s;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'f'+h}
+
+/* ---------- gate ---------- */
+function gate(){
+ const has=!!localStorage.getItem(AUTH);
+ $('#gmsg').textContent=has?'Enter your passcode to continue.':'First visit: create a passcode for this browser.';
+ $('#gc').classList.toggle('hide',has);$('#gbtn').textContent=has?'Unlock':'Create passcode & enter';
+ $('#gbtn').onclick=async()=>{
+  const p=$('#gp').value;
+  if(has){if(await hash(p)===localStorage.getItem(AUTH))enter();else toast('Incorrect passcode.','e')}
+  else{if(p.length<6)return toast('Use at least 6 characters.','e');if(p!==$('#gp2').value)return toast('Passcodes do not match.','e');localStorage.setItem(AUTH,await hash(p));enter()}
+ };
+ $('#gp').onkeydown=$('#gp2').onkeydown=e=>{if(e.key==='Enter')$('#gbtn').click()};
+}
+function enter(){sessionStorage.setItem('mide_sess','1');$('#gate').classList.add('hide');$('#app').classList.remove('hide');$('#gp').value=$('#gp2').value='';boot()}
+function lock(){sessionStorage.removeItem('mide_sess');$('#app').classList.add('hide');$('#gate').classList.remove('hide');gate()}
+
+/* ---------- nav ---------- */
+const VIEWS=[['overview','Overview','grid'],['menu','Menu Management','utensils'],['orders','Orders','bag'],['content','Website Content','globe'],['whatsapp','WhatsApp Settings','chat'],['business','Business Information','store'],['preview','Website Preview','eye'],['settings','Settings','cog']];
+const S={view:'overview',mq:'',mc:'',ma:'',oq:'',os:'',od:''};
+function boot(){
+ seed();
+ $('#nav').innerHTML=VIEWS.map(v=>`<button data-a="nav" data-id="${v[0]}" title="${v[1]}">${ic(v[2])}<span class="lbl">${v[1]}</span></button>`).join('');
+ $('#lockb').innerHTML=ic('lock');$('#burger').innerHTML=ic('menu');$('#opb').innerHTML=ic('ext')+' View site';
+ $('#colb').innerHTML=ic('panel');if(innerWidth>860)$('#colb').classList.remove('hide');
+ brand();go(S.view);
+}
+function brand(){const s=getSet();$('#lname').textContent=(s.name||'MIDE').toUpperCase();$('#lg').innerHTML=s.logo?`<img src="${s.logo}" alt="">`:esc((s.name||'M')[0].toUpperCase())}
+function go(v){
+ S.view=v;document.body.classList.remove('mob');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===v));
+ $('#ttl').textContent=VIEWS.find(x=>x[0]===v)[1];
+ $('#view').innerHTML='<div class="grid g4"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+ setTimeout(()=>{$('#view').innerHTML=R[v]();(AFTER[v]||(()=>{}))()},120);
+}
+
+/* ---------- views ---------- */
+const R={};const AFTER={};
+R.overview=()=>{
+ const m=getMenu(),o=getOrders(),av=m.filter(x=>x.available).length,un=m.length-av;
+ const st=n=>STAT.map(s=>[s,o.filter(x=>x.status===s).length]).filter(x=>x[1]);
+ const stat=(i,n,l)=>`<div class="stat"><div class="ic">${ic(i)}</div><div><b>${n}</b><span>${l}</span></div></div>`;
+ const pct=m.length?Math.round(av/m.length*100):0;
+ const recent=o.slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,5);
+ return `<div class="grid g4">${stat('utensils',m.length,'Total menu items')}${stat('check',av,'Available meals')}${stat('x',un,'Unavailable meals')}${stat('bag',o.length,'Orders recorded')}</div>
+ <div class="card" style="margin-top:18px"><h3>Quick actions</h3><div class="acts"><button class="btn" data-a="menuNew">${ic('plus')} Add meal</button><button class="btn g" data-a="orderNew">${ic('plus')} Record order</button><button class="btn l" data-a="nav" data-id="whatsapp">${ic('chat')} WhatsApp settings</button><button class="btn l" data-a="nav" data-id="content">${ic('globe')} Edit website</button><button class="btn l" data-a="openSite">${ic('ext')} Open website</button></div></div>
+ <div class="grid g2">
+ <div class="card"><h3>Menu availability</h3>${m.length?`<div style="display:flex;gap:20px;align-items:center"><div class="donut" style="background:conic-gradient(var(--g) ${pct}%,var(--o) 0)"><span>${pct}%</span></div><div><div><span class="pill">${av} available</span></div><br><div><span class="pill or">${un} unavailable</span></div></div></div>`:'<div class="empty">No menu items yet.</div>'}</div>
+ <div class="card"><h3>Orders by status</h3>${o.length?`<div class="bars">${st().map(([s,n])=>`<div class="b"><span style="width:90px">${s}</span><div class="t"><i style="width:${n/o.length*100}%"></i></div><b>${n}</b></div>`).join('')}</div>`:'<div class="empty">'+ic('bag')+'<div>No orders recorded yet. Charts appear once you record real orders.</div></div>'}</div></div>
+ <div class="card"><h3>Recent orders</h3>${recent.length?`<div class="tw"><table><thead><tr><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody>${recent.map(x=>`<tr><td>${esc(x.customerName)}</td><td>${naira(x.total)}</td><td><span class="pill ${pillCls(x.status)}">${x.status}</span></td><td>${fmtDate(x.createdAt)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nothing here yet.</div>'}</div>`;
+};
+
+R.menu=()=>{
+ const cats=[...new Set(getMenu().map(x=>x.category).filter(Boolean))].sort();
+ return `<div class="bar"><input id="mq" placeholder="Search meals…" value="${esc(S.mq)}"><select id="mc"><option value="">All categories</option>${cats.map(c=>`<option ${S.mc===c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="ma"><option value="">All availability</option><option value="y" ${S.ma==='y'?'selected':''}>Available</option><option value="n" ${S.ma==='n'?'selected':''}>Unavailable</option></select><button class="btn" data-a="menuNew">${ic('plus')} Add meal</button></div><div class="card" id="mlist"></div>`;
+};
+function menuList(){
+ const q=S.mq.toLowerCase();
+ const l=getMenu().filter(x=>(!q||(x.name+x.description).toLowerCase().includes(q))&&(!S.mc||x.category===S.mc)&&(!S.ma||(S.ma==='y')===!!x.available));
+ if(!l.length){$('#mlist').innerHTML=`<div class="empty">${ic('utensils')}<div>No meals match. Add one or adjust your filters.</div></div>`;return}
+ const th=x=>x.image?`<img class="thumb" src="${x.image}" alt="">`:`<div class="thumb">${ic('img')}</div>`;
+ const acts=x=>`<div class="acts"><button class="btn l s" data-a="menuFeat" data-id="${x.id}" title="Toggle featured">${ic('star')}${x.featured?' Featured':''}</button><button class="btn l s" data-a="menuTog" data-id="${x.id}">${x.available?'Mark unavailable':'Mark available'}</button><button class="btn l s" data-a="menuEdit" data-id="${x.id}">${ic('edit')}</button><button class="btn l s" data-a="menuDel" data-id="${x.id}">${ic('trash')}</button></div>`;
+ $('#mlist').innerHTML=`<div class="tw rt"><table><thead><tr><th>Meal</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>${l.map(x=>`<tr><td><div class="mi">${th(x)}<div><b>${esc(x.name)}</b>${x.featured?' <span class="pill or">Featured</span>':''}<div style="color:var(--mut);font-size:12.5px">${esc(x.description).slice(0,70)}</div></div></div></td><td>${esc(x.category)}</td><td>${naira(x.price)}</td><td><span class="pill ${x.available?'':'no'}">${x.available?'Available':'Unavailable'}</span></td><td>${acts(x)}</td></tr>`).join('')}</tbody></table></div><div class="cards">${l.map(x=>`<div class="mc"><div class="mi">${th(x)}<div><b>${esc(x.name)}</b><div>${naira(x.price)} · ${esc(x.category)}</div><span class="pill ${x.available?'':'no'}">${x.available?'Available':'Unavailable'}</span></div></div><div style="margin-top:10px">${acts(x)}</div></div>`).join('')}</div>`;
+}
+AFTER.menu=()=>{menuList();$('#mq').oninput=e=>{S.mq=e.target.value;menuList()};$('#mc').onchange=e=>{S.mc=e.target.value;menuList()};$('#ma').onchange=e=>{S.ma=e.target.value;menuList()}};
+let tmpImg='';
+function menuModal(x){
+ tmpImg=x?x.image:'';x=x||{name:'',description:'',price:'',category:'',available:true,featured:false};
+ const cats=[...new Set(getMenu().map(i=>i.category).filter(Boolean))];
+ modal(`<h3>${x.id?'Edit meal':'Add a new meal'}</h3><input type="hidden" id="mid" value="${x.id||''}">
+ <label>Photograph</label><div id="mprev"></div><input type="file" id="mfile" accept="image/*" style="margin-top:8px">
+ <label>Meal name *</label><input id="mn" value="${esc(x.name)}">
+ <label>Description</label><textarea id="md">${esc(x.description)}</textarea>
+ <div class="row"><div><label>Price (₦) *</label><input id="mp" type="number" min="0" step="50" value="${esc(x.price)}"></div><div><label>Category *</label><input id="mcat" list="cl" value="${esc(x.category)}"><datalist id="cl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div></div>
+ <label><input type="checkbox" id="mav" ${x.available?'checked':''}> Available for ordering</label><label><input type="checkbox" id="mft" ${x.featured?'checked':''}> Featured meal</label>
+ <div class="mf"><button class="btn l" data-a="closeM">Cancel</button><button class="btn" data-a="menuSave">Save meal</button></div>`);
+ const pv=()=>$('#mprev').innerHTML=tmpImg?`<img class="prev" src="${tmpImg}"><button class="btn l s" style="margin-top:6px" id="rmimg">Remove photo</button>`:`<div class="prev" style="display:grid;place-items:center;color:var(--mut)">No photo selected</div>`;
+ pv();$('#mfile').onchange=async e=>{try{tmpImg=await readImg(e.target.files[0],800);pv();bindRm()}catch(er){toast(er,'e')}};
+ function bindRm(){const b=$('#rmimg');if(b)b.onclick=()=>{tmpImg='';pv()}}bindRm();
+}
+R.orders=()=>`<div class="bar"><input id="oq" placeholder="Search name or phone…" value="${esc(S.oq)}"><select id="os"><option value="">All statuses</option>${STAT.map(s=>`<option ${S.os===s?'selected':''}>${s}</option>`).join('')}</select><input type="date" id="od" value="${S.od}"><button class="btn" data-a="orderNew">${ic('plus')} Record order</button></div>
+<div class="warn" style="margin:0 0 16px">Orders sent from the website arrive in your WhatsApp chat, not here. Record them here manually to track them.</div><div class="card" id="olist"></div>`;
+function orderList(){
+ const q=S.oq.toLowerCase();
+ const l=getOrders().filter(x=>(!q||(x.customerName+x.phone).toLowerCase().includes(q))&&(!S.os||x.status===S.os)&&(!S.od||new Date(x.createdAt).toISOString().slice(0,10)===S.od||new Date(x.createdAt).toLocaleDateString('en-CA')===S.od)).sort((a,b)=>b.createdAt-a.createdAt);
+ if(!l.length){$('#olist').innerHTML=`<div class="empty">${ic('bag')}<div>${getOrders().length?'No orders match your filters.':'No orders recorded yet.'}</div></div>`;return}
+ const acts=x=>`<div class="acts"><button class="btn l s" data-a="orderView" data-id="${x.id}">${ic('eye')}</button><button class="btn l s" data-a="orderEdit" data-id="${x.id}">${ic('edit')}</button>${waNum(x.phone)?`<button class="btn l s" data-a="orderWa" data-id="${x.id}">${ic('chat')}</button>`:''}<button class="btn l s" data-a="orderDel" data-id="${x.id}">${ic('trash')}</button></div>`;
+ const sel=x=>`<select data-st="${x.id}" style="width:auto;padding:5px 8px">${STAT.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select>`;
+ $('#olist').innerHTML=`<div class="tw rt"><table><thead><tr><th>Customer</th><th>Items</th><th>Total</th><th>Type</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>${l.map(x=>`<tr><td><b>${esc(x.customerName)}</b><div style="color:var(--mut);font-size:12.5px">${esc(x.phone)}</div></td><td>${x.items.reduce((a,i)=>a+i.qty,0)}</td><td>${naira(x.total)}</td><td>${x.type}</td><td>${sel(x)}</td><td>${fmtDate(x.createdAt)}</td><td>${acts(x)}</td></tr>`).join('')}</tbody></table></div><div class="cards">${l.map(x=>`<div class="mc"><b>${esc(x.customerName)}</b> · ${naira(x.total)}<div style="color:var(--mut)">${esc(x.phone)} · ${x.type} · ${fmtDate(x.createdAt)}</div><div style="margin:8px 0">${sel(x)}</div>${acts(x)}</div>`).join('')}</div>`;
+}
+AFTER.orders=()=>{orderList();$('#oq').oninput=e=>{S.oq=e.target.value;orderList()};$('#os').onchange=e=>{S.os=e.target.value;orderList()};$('#od').onchange=e=>{S.od=e.target.value;orderList()}};
+let lines=[];
+function orderModal(o){
+ const m=getMenu();
+ if(!m.length)return toast('Add at least one meal to the menu first.','e');
+ lines=o?o.items.map(i=>({...i})):[{menuId:m[0].id,name:m[0].name,price:m[0].price,qty:1}];
+ o=o||{customerName:'',phone:'',type:'Delivery',address:'',notes:'',status:'Pending'};
+ modal(`<h3>${o.id?'Edit order':'Record an order'}</h3><input type="hidden" id="oid" value="${o.id||''}">
+ <div class="row"><div><label>Customer name *</label><input id="on" value="${esc(o.customerName)}"></div><div><label>Phone</label><input id="op" value="${esc(o.phone)}" placeholder="e.g. 2348012345678"></div></div>
+ <label>Meals</label><div id="ol"></div><button class="btn l s" data-a="lineAdd" style="margin-top:8px">${ic('plus')} Add meal</button>
+ <div style="text-align:right;margin-top:10px;font-size:18px">Total: <b id="otot"></b></div>
+ <div class="row"><div><label>Order type</label><select id="oty"><option ${o.type==='Delivery'?'selected':''}>Delivery</option><option ${o.type==='Pickup'?'selected':''}>Pickup</option></select></div><div><label>Status</label><select id="ost">${STAT.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+ <label>Delivery address</label><input id="oa" value="${esc(o.address)}"><label>Notes</label><textarea id="ono">${esc(o.notes)}</textarea>
+ <div class="mf"><button class="btn l" data-a="closeM">Cancel</button><button class="btn" data-a="orderSave">Save order</button></div>`);
+ if(o.id)modal.created=o.createdAt;drawLines();
+}
+function drawLines(){
+ const m=getMenu();
+ $('#ol').innerHTML=lines.map((l,i)=>`<div style="display:flex;gap:8px;margin-bottom:6px"><select data-ln="${i}" style="flex:1">${m.map(x=>`<option value="${x.id}" ${x.id===l.menuId?'selected':''}>${esc(x.name)} (${naira(x.price)})</option>`).join('')}${m.find(x=>x.id===l.menuId)?'':`<option selected>${esc(l.name)}</option>`}</select><input type="number" min="1" value="${l.qty}" data-lq="${i}" style="width:70px"><button class="ib" data-a="lineDel" data-id="${i}">${ic('x')}</button></div>`).join('');
+ $('#otot').textContent=naira(lines.reduce((a,l)=>a+l.price*l.qty,0));
+}
+R.content=()=>{
+ const c=getCon();
+ return `<div class="card"><h3>Hero section</h3><label>Headline</label><input id="c_ht" value="${esc(c.heroTitle)}"><label>Description</label><textarea id="c_hx">${esc(c.heroText)}</textarea><label>Background image</label><div id="c_hip">${c.heroImage?`<img class="prev" src="${c.heroImage}">`:''}</div><input type="file" id="c_hi" accept="image/*"></div>
+ <div class="card"><h3>Our story</h3><textarea id="c_ab" style="min-height:140px">${esc(c.about)}</textarea></div>
+ <div class="card"><h3>Gallery</h3><input type="file" id="c_gi" accept="image/*" multiple><div class="gal" id="c_gal"></div></div>
+ <div class="card"><h3>Why choose MIDE</h3><div id="c_why"></div><button class="btn l s" data-a="whyAdd">${ic('plus')} Add point</button></div>
+ <div class="card"><h3>Contact & location</h3><div class="row"><div><label>Phone</label><input id="c_ph" value="${esc(c.contact.phone)}"></div><div><label>Email</label><input id="c_em" value="${esc(c.contact.email)}"></div></div><label>Address</label><input id="c_ad" value="${esc(c.contact.address)}"><div class="row"><div><label>Business location (text)</label><input id="c_lo" value="${esc(c.location)}"></div><div><label>Map link (optional)</label><input id="c_mp" value="${esc(c.contact.mapLink)}"></div></div></div>
+ <div class="card"><h3>Social links & footer</h3><div class="row"><div><label>Instagram</label><input id="c_ig" value="${esc(c.social.instagram)}"></div><div><label>Facebook</label><input id="c_fb" value="${esc(c.social.facebook)}"></div></div><label>TikTok</label><input id="c_tk" value="${esc(c.social.tiktok)}"><label>Footer text</label><input id="c_ft" value="${esc(c.footer)}"></div>
+ <div class="acts"><button class="btn" data-a="contentSave">${ic('check')} Save website content</button><button class="btn l" data-a="contentPrev">${ic('eye')} Preview</button></div>`;
+};
+let cg=[],cw=[],chi='';
+AFTER.content=()=>{
+ const c=getCon();cg=[...c.gallery];cw=c.why.map(x=>({...x}));chi=c.heroImage;drawGal();drawWhy();
+ $('#c_hi').onchange=async e=>{try{chi=await readImg(e.target.files[0],1600);$('#c_hip').innerHTML=`<img class="prev" src="${chi}">`}catch(er){toast(er,'e')}};
+ $('#c_gi').onchange=async e=>{for(const f of e.target.files){try{cg.push(await readImg(f,900))}catch(er){toast(er,'e')}}drawGal();e.target.value=''};
+};
+function drawGal(){$('#c_gal').innerHTML=cg.length?cg.map((s,i)=>`<div><img src="${s}"><button data-a="galDel" data-id="${i}">×</button></div>`).join(''):'<span style="color:var(--mut)">No gallery images yet.</span>'}
+function drawWhy(){$('#c_why').innerHTML=cw.length?cw.map((w,i)=>`<div style="display:flex;gap:8px;margin-bottom:8px"><input data-wt="${i}" placeholder="Title" value="${esc(w.title)}" style="flex:1"><input data-wx="${i}" placeholder="Short text" value="${esc(w.text)}" style="flex:2"><button class="ib" data-a="whyDel" data-id="${i}">${ic('x')}</button></div>`).join(''):'<span style="color:var(--mut)">No points yet.</span>'}
+function readContent(){
+ return {heroTitle:$('#c_ht').value.trim(),heroText:$('#c_hx').value.trim(),heroImage:chi,about:$('#c_ab').value.trim(),gallery:cg,why:cw.filter(w=>w.title||w.text),contact:{phone:$('#c_ph').value.trim(),email:$('#c_em').value.trim(),address:$('#c_ad').value.trim(),mapLink:$('#c_mp').value.trim()},location:$('#c_lo').value.trim(),social:{instagram:$('#c_ig').value.trim(),facebook:$('#c_fb').value.trim(),tiktok:$('#c_tk').value.trim()},footer:$('#c_ft').value.trim()};
+}
+const sampleMsg=()=>{
+ const m=getMenu().filter(x=>x.available).slice(0,2);const n=getSet().name||'MIDE';
+ const it=m.length?m:[{name:'Sample meal',price:3500}];
+ return `Hello ${n}, I would like to place an order:\n\n${it.map((x,i)=>`${i+1}. ${x.name} x${i+1} – ${naira(x.price*(i+1))}`).join('\n')}\n\nTotal: ${naira(it.reduce((a,x,i)=>a+x.price*(i+1),0))}\nName: (customer name)\nDelivery address: (address)\n\n(Sample only – the exact wording is set by your public website.)`;
+};
+R.whatsapp=()=>{const s=getSet();return `<div class="grid g2"><div class="card"><h3>Restaurant WhatsApp number</h3><label>Number (international format, digits only)</label><input id="w_n" value="${esc(s.whatsapp)}" placeholder="e.g. 2348012345678" inputmode="numeric"><p style="color:var(--mut);font-size:12.5px;margin-top:6px">Country code first, no plus sign, no spaces, no leading zero. The website reads this from <code>mide_settings.whatsapp</code>. No number is filled in for you.</p><div class="acts" style="margin-top:14px"><button class="btn" data-a="waSave">${ic('check')} Save number</button><button class="btn l" data-a="waTest">${ic('ext')} Test link</button></div></div><div class="card"><h3>Sample order message</h3><div class="wa" id="w_p">${esc(sampleMsg())}</div></div></div>`};
+R.business=()=>{const s=getSet();const f=(id,l,k,t='')=>`<div><label>${l}</label><input id="${id}" value="${esc(s[k])}" ${t}></div>`;return `<div class="card"><h3>Business information</h3><div class="row">${f('b_n','Restaurant name *','name')}${f('b_p','Phone','phone')}</div><div class="row">${f('b_w','WhatsApp number','whatsapp','inputmode="numeric"')}${f('b_e','Email','email')}</div><div class="row">${f('b_l','Location','location')}${f('b_h','Opening hours','hours','placeholder="e.g. Mon–Sat, 9am–9pm"')}</div><div class="row">${f('b_i','Instagram link','instagram')}${f('b_f','Facebook link','facebook')}</div>${f('b_t','TikTok link','tiktok')}<label>Logo</label><div id="b_lp"></div><input type="file" id="b_lf" accept="image/*"><div class="acts" style="margin-top:18px"><button class="btn" data-a="bizSave">${ic('check')} Save information</button></div></div>`};
+let blogo='';
+AFTER.business=()=>{blogo=getSet().logo;const pv=()=>$('#b_lp').innerHTML=blogo?`<img class="thumb" src="${blogo}" style="width:90px;height:90px"> <button class="btn l s" id="b_rm">Remove</button>`:'<span style="color:var(--mut)">No logo uploaded</span>';pv();$('#b_lf').onchange=async e=>{try{blogo=await readImg(e.target.files[0],400);pv()}catch(er){toast(er,'e')}};$('#b_lp').onclick=e=>{if(e.target.id==='b_rm'){blogo='';pv()}}};
+R.preview=()=>{const m=getMenu(),c=getCon();return `<div class="card"><h3>Public website</h3><p>Open your customer-facing page in a new tab. It reads the same saved data as this dashboard, in this browser.</p><div class="acts" style="margin:14px 0"><button class="btn" data-a="openSite">${ic('ext')} Open index.html</button><button class="btn l" data-a="contentPrev">${ic('eye')} Preview saved content</button></div><label>Link</label><input readonly value="index.html" onclick="this.select()"></div><div class="card"><h3>What the website will read</h3><p style="color:var(--mut)">${m.length} menu items (${m.filter(x=>x.available).length} available) · ${c.gallery.length} gallery images · WhatsApp ${getSet().whatsapp?'number set':'<b style="color:var(--bad)">not set</b>'}</p></div>`};
+R.settings=()=>`<div class="grid g2"><div class="card"><h3>Admin passcode</h3><label>New passcode (min 6 characters)</label><input id="s_p" type="password"><label>Confirm</label><input id="s_p2" type="password"><div class="acts" style="margin-top:14px"><button class="btn" data-a="pwSave">Update passcode</button></div><div class="warn">Client-side only. This is a convenience lock, not real security.</div></div>
+<div class="card"><h3>Backup & data</h3><p style="color:var(--mut);margin-bottom:12px">Data lives in this browser only (localStorage). It does not sync to other devices. Export a backup regularly.</p><div class="acts"><button class="btn g" data-a="exp">${ic('dl')} Export backup</button><button class="btn l" data-a="imp">${ic('ul')} Import backup</button></div><input type="file" id="s_f" accept="application/json" class="hide"><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="acts"><button class="btn l" data-a="resetMenu">Restore default menu</button><button class="btn d" data-a="clearOrders">Delete all orders</button></div></div></div>
+<div class="card"><h3>Storage keys</h3><p style="color:var(--mut)"><code>mide_menu</code> · <code>mide_settings</code> · <code>mide_content</code> · <code>mide_orders</code> · <code>mide_cart</code> (written by the public site). Data is plain JSON arrays/objects with string ids, ready to map to Supabase tables later.</p></div>`;
+
+/* ---------- actions ---------- */
+const A={
+ nav:id=>go(id),mob:()=>document.body.classList.toggle('mob'),col:()=>document.body.classList.toggle('col'),lock,closeM,
+ openSite:()=>window.open('index.html','_blank'),
+ menuNew:()=>menuModal(),
+ menuEdit:id=>menuModal(getMenu().find(x=>x.id===id)),
+ menuSave(){
+  const name=$('#mn').value.trim(),price=Number($('#mp').value),cat=$('#mcat').value.trim();
+  if(!name)return toast('Meal name is required.','e');
+  if($('#mp').value===''||!isFinite(price)||price<0)return toast('Enter a valid price.','e');
+  if(!cat)return toast('Category is required.','e');
+  const m=getMenu(),id=$('#mid').value;
+  const it={id:id||uid('m'),name,description:$('#md').value.trim(),price:Math.round(price),category:cat,image:tmpImg,available:$('#mav').checked,featured:$('#mft').checked};
+  if(id){const i=m.findIndex(x=>x.id===id);if(i<0)return toast('Meal no longer exists.','e');m[i]=it}else m.push(it);
+  if(save(K.menu,m)){closeM();toast('Meal saved.');go('menu')}
+ },
+ async menuDel(id){if(await confirmBox('Delete this meal permanently?')){save(K.menu,getMenu().filter(x=>x.id!==id));toast('Meal deleted.');menuList()}},
+ menuTog(id){const m=getMenu();const x=m.find(i=>i.id===id);x.available=!x.available;save(K.menu,m);menuList()},
+ menuFeat(id){const m=getMenu();const x=m.find(i=>i.id===id);x.featured=!x.featured;save(K.menu,m);menuList()},
+ orderNew:()=>orderModal(),
+ orderEdit:id=>orderModal(getOrders().find(x=>x.id===id)),
+ lineAdd(){const m=getMenu();lines.push({menuId:m[0].id,name:m[0].name,price:m[0].price,qty:1});drawLines()},
+ lineDel(i){if(lines.length<2)return toast('An order needs at least one meal.','e');lines.splice(+i,1);drawLines()},
+ orderSave(){
+  const name=$('#on').value.trim(),ph=$('#op').value.trim(),type=$('#oty').value,addr=$('#oa').value.trim();
+  if(!name)return toast('Customer name is required.','e');
+  if(ph&&waNum(ph).length<7)return toast('Phone number looks too short.','e');
+  if(type==='Delivery'&&!addr)return toast('Delivery address is required for delivery.','e');
+  if(lines.some(l=>!(l.qty>=1)))return toast('Quantities must be 1 or more.','e');
+  const o=getOrders(),id=$('#oid').value,old=o.find(x=>x.id===id);
+  const rec={id:id||uid('o'),customerName:name,phone:ph,items:lines.map(l=>({...l})),total:lines.reduce((a,l)=>a+l.price*l.qty,0),type,address:addr,notes:$('#ono').value.trim(),status:$('#ost').value,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()};
+  if(old)o[o.indexOf(old)]=rec;else o.push(rec);
+  if(save(K.orders,o)){closeM();toast('Order saved.');go('orders')}
+ },
+ orderView(id){const x=getOrders().find(o=>o.id===id);modal(`<h3>Order details</h3><p><b>${esc(x.customerName)}</b> · ${esc(x.phone)||'no phone'}</p><p style="color:var(--mut)">${fmtDate(x.createdAt)} · ${x.type} · <span class="pill ${pillCls(x.status)}">${x.status}</span></p><div class="tw"><table><tbody>${x.items.map(i=>`<tr><td>${esc(i.name)}</td><td>x${i.qty}</td><td style="text-align:right">${naira(i.price*i.qty)}</td></tr>`).join('')}<tr><td colspan="2"><b>Total</b></td><td style="text-align:right"><b>${naira(x.total)}</b></td></tr></tbody></table></div>${x.address?`<p style="margin-top:10px"><b>Address:</b> ${esc(x.address)}</p>`:''}${x.notes?`<p><b>Notes:</b> ${esc(x.notes)}</p>`:''}<div class="mf"><button class="btn l" data-a="closeM">Close</button></div>`)},
+ orderWa(id){const x=getOrders().find(o=>o.id===id);window.open('https://wa.me/'+waNum(x.phone)+'?text='+encodeURIComponent(`Hello ${x.customerName}, this is ${getSet().name||'MIDE'} about your order (${naira(x.total)}). Status: ${x.status}.`),'_blank')},
+ async orderDel(id){if(await confirmBox('Delete this order permanently?')){save(K.orders,getOrders().filter(x=>x.id!==id));toast('Order deleted.');orderList()}},
+ galDel(i){cg.splice(+i,1);drawGal()},
+ whyAdd(){cw.push({title:'',text:''});drawWhy()},whyDel(i){cw.splice(+i,1);drawWhy()},
+ contentSave(){const c=readContent();const urls=[c.social.instagram,c.social.facebook,c.social.tiktok,c.contact.mapLink].filter(Boolean);if(urls.some(u=>!/^https?:\/\//i.test(u)))return toast('Links must start with http:// or https://','e');if(c.contact.email&&!/^\S+@\S+\.\S+$/.test(c.contact.email))return toast('Enter a valid email address.','e');if(save(K.content,c))toast('Website content saved.')},
+ contentPrev(){const c=R.content&&S.view==='content'?readContent():getCon();modal(`<h3>Content preview</h3><div style="border-radius:14px;overflow:hidden;border:1px solid var(--line)"><div style="padding:40px 22px;color:#fff;background:linear-gradient(#14382bcc,#14382bcc)${c.heroImage?`,url(${c.heroImage}) center/cover`:',#14382b'}"><h1 style="font-size:36px">${esc(c.heroTitle)||'Hero headline'}</h1><p>${esc(c.heroText)||'Hero description'}</p></div><div style="padding:18px"><h3>Our story</h3><p>${esc(c.about)||'—'}</p>${c.why.length?`<h3 style="margin-top:14px">Why choose us</h3>${c.why.map(w=>`<p><b>${esc(w.title)}</b> ${esc(w.text)}</p>`).join('')}`:''}<div class="gal">${c.gallery.map(s=>`<div><img src="${s}"></div>`).join('')}</div><p style="margin-top:14px;color:var(--mut)">${esc(c.footer)}</p></div></div><div class="mf"><button class="btn l" data-a="closeM">Close</button></div>`)},
+ waSave(){const n=waNum($('#w_n').value);if(!n)return toast('Enter the WhatsApp number first.','e');if(!validWa(n))return toast('Use international format, 8–15 digits, no leading 0 (e.g. 2348012345678).','e');const s=getSet();s.whatsapp=n;if(save(K.settings,s)){$('#w_n').value=n;toast('WhatsApp number saved.')}},
+ waTest(){const n=waNum($('#w_n').value);if(!validWa(n))return toast('Enter a valid number to test.','e');window.open('https://wa.me/'+n+'?text='+encodeURIComponent(sampleMsg()),'_blank')},
+ bizSave(){
+  const g=id=>$(id).value.trim(),name=g('#b_n');if(!name)return toast('Restaurant name is required.','e');
+  const wa=waNum(g('#b_w'));if(wa&&!validWa(wa))return toast('WhatsApp number must be international format (digits only).','e');
+  if(g('#b_e')&&!/^\S+@\S+\.\S+$/.test(g('#b_e')))return toast('Enter a valid email.','e');
+  const l=[g('#b_i'),g('#b_f'),g('#b_t')].filter(Boolean);if(l.some(u=>!/^https?:\/\//i.test(u)))return toast('Social links must start with http:// or https://','e');
+  const s={...getSet(),name,logo:blogo,phone:g('#b_p'),whatsapp:wa,email:g('#b_e'),location:g('#b_l'),hours:g('#b_h'),instagram:g('#b_i'),facebook:g('#b_f'),tiktok:g('#b_t')};
+  if(save(K.settings,s)){brand();toast('Business information saved.')}
+ },
+ async pwSave(){const p=$('#s_p').value;if(p.length<6)return toast('Use at least 6 characters.','e');if(p!==$('#s_p2').value)return toast('Passcodes do not match.','e');localStorage.setItem(AUTH,await hash(p));$('#s_p').value=$('#s_p2').value='';toast('Passcode updated.')},
+ exp(){const d={mide_menu:getMenu(),mide_settings:getSet(),mide_content:getCon(),mide_orders:getOrders()};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='mide-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Backup downloaded.')},
+ imp(){$('#s_f').click()},
+ async resetMenu(){if(await confirmBox('Replace your whole menu with the 9 default meals? Current menu items and photos will be lost.','Replace menu')){save(K.menu,SEED.map(([name,price,category],i)=>({id:'m_seed'+(i+1),name,description:'',price,category,image:'',available:true,featured:false})));toast('Default menu restored.')}},
+ async clearOrders(){if(await confirmBox('Delete ALL recorded orders? This cannot be undone.','Delete all')){save(K.orders,[]);toast('All orders deleted.')}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b.dataset.id,b)}});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.st){const o=getOrders(),x=o.find(i=>i.id===t.dataset.st);x.status=t.value;x.updatedAt=Date.now();save(K.orders,o);toast('Status updated to '+t.value+'.')}
+ if(t.dataset.ln!==undefined){const m=getMenu().find(x=>x.id===t.value);const l=lines[+t.dataset.ln];Object.assign(l,{menuId:m.id,name:m.name,price:m.price});drawLines()}
+ if(t.dataset.lq!==undefined){lines[+t.dataset.lq].qty=Math.max(1,parseInt(t.value)||1);drawLines()}
+ if(t.id==='s_f'){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.mide_menu)||!Array.isArray(d.mide_orders))throw 0;if(!await confirmBox('Importing replaces your current menu, settings, content and orders with the backup.','Import'))return;save(K.menu,d.mide_menu);save(K.settings,{...DEF_SET,...d.mide_settings});save(K.content,d.mide_content||DEF_CON);save(K.orders,d.mide_orders);brand();toast('Backup imported.')}catch{toast('That file is not a valid MIDE backup.','e')}};r.readAsText(f);t.value=''}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.wt!==undefined)cw[+t.dataset.wt].title=t.value;if(t.dataset.wx!==undefined)cw[+t.dataset.wx].text=t.value;
+ if(t.id==='mn'||false){}});
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ---------- init ---------- */
+if(sessionStorage.getItem('mide_sess')&&localStorage.getItem(AUTH)){$('#gate').classList.add('hide');$('#app').classList.remove('hide');boot()}else gate();
+</script>
+</body>
+</html>
