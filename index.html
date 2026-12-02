@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIDE AFFORDABLES</title>
+<meta name="description" content="MIDE AFFORDABLES serves delicious Nigerian meals. Order on WhatsApp.">
+<meta property="og:title" content="MIDE AFFORDABLES">
+<meta property="og:description" content="Delicious Nigerian meals. Order on WhatsApp.">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#14392b;--green2:#1f5240;--cream:#f6f0e3;--ivory:#fcfaf4;--orange:#c4561d;--orange2:#a8450f;--ink:#1d2a24;--muted:#5f6b64;--line:#e4dccb;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.15;color:var(--green)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+section{padding:96px 0}
+.eyebrow{color:var(--orange);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:12px}
+.sec-head{max-width:560px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.sec-head p{color:var(--muted);margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font:600 .95rem 'DM Sans',sans-serif;border:2px solid transparent;cursor:pointer;transition:.25s}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.btn-primary{background:var(--orange);color:#fff}.btn-primary:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 10px 22px rgba(196,86,29,.28)}
+.btn-ghost{border-color:var(--green);color:var(--green);background:transparent}.btn-ghost:hover{background:var(--green);color:#fff}
+.btn-light{border-color:rgba(255,255,255,.5);color:#fff}.btn-light:hover{background:#fff;color:var(--green)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(252,250,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;letter-spacing:.1em;color:var(--green);white-space:nowrap}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:30px;align-items:center}
+.links a.l{font-weight:500;font-size:.95rem;color:var(--ink);position:relative}
+.links a.l::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--orange);transition:.25s}
+.links a.l:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative}
+.badge{background:var(--green);color:#fff;border-radius:999px;font-size:.72rem;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--green)}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.warn{background:#fff3df;color:#7a4300;border-bottom:1px solid #f0d3a2;font-size:.88rem;padding:10px 4%;text-align:center}
+/* hero */
+.hero{background:var(--cream);padding:70px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);margin-bottom:20px}
+.hero h1 em{color:var(--orange);font-style:italic}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:480px;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-img{position:relative}
+.hero-img .pic{aspect-ratio:4/4.6;border-radius:200px 200px var(--r) var(--r);overflow:hidden;box-shadow:0 30px 60px rgba(20,57,43,.2)}
+.float{position:absolute;left:-28px;bottom:36px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px rgba(20,57,43,.18);max-width:230px;animation:bob 5s ease-in-out infinite}
+.float strong{display:block;font-family:'Playfair Display',serif;color:var(--green);font-size:1.05rem}
+.float small{color:var(--muted)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* images */
+.ph{position:relative;width:100%;height:100%;background:linear-gradient(135deg,var(--green2),var(--green));overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ph.fb img{display:none}
+.ph.fb::after{content:attr(data-name);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#f6f0e3;font:600 1.1rem 'Playfair Display',serif;opacity:.85}
+/* menu */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:500 .92rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s;color:var(--ink)}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,57,43,.12)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .img{aspect-ratio:4/3}
+.card .body{padding:22px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:10px}
+.price{font:600 1.3rem 'Playfair Display',serif;color:var(--orange)}
+.card .btn{padding:11px 18px;font-size:.88rem}
+.empty-note{color:var(--muted);padding:30px 0}
+/* story */
+.story{background:var(--green);color:#e9efe9}
+.story h2{color:#fff}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story .imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.story .imgs>div{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4}
+.story .imgs>div:nth-child(2){margin-top:40px}
+.story p{margin-top:18px;color:#cfdad2}
+.story .eyebrow{color:#e8935c}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.gal>div{border-radius:var(--r);overflow:hidden}
+.gal>div:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal>div:nth-child(4){grid-row:span 2}
+.gal>div:nth-child(5){grid-column:span 2}
+.gal>div:hover img{transform:scale(1.07)}
+/* why */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.why-item{border-top:2px solid var(--orange);padding-top:20px}
+.why-item .n{font:600 .9rem 'DM Sans';color:var(--orange);letter-spacing:.1em}
+.why-item h3{font-size:1.3rem;margin:8px 0}
+.why-item p{color:var(--muted);font-size:.95rem}
+/* contact */
+.contact-box{background:var(--green);border-radius:32px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;color:#dbe5de}
+.contact-box h2{color:#fff;margin-bottom:14px}
+.contact-box dl{display:grid;gap:18px}
+.contact-box dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#e8935c}
+.contact-box dd{color:#fff}
+.contact-cta{display:flex;flex-direction:column;gap:14px;justify-content:center}
+/* footer */
+footer{background:#0e2a20;color:#b8c8bd;padding:64px 0 28px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .logo{color:#fff}
+footer h4{color:#fff;margin-bottom:12px;font-size:.95rem}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.copy{padding-top:22px;font-size:.85rem;text-align:center}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,25,19,.55);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--ivory);z-index:100;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.d-head h3{font-size:1.4rem}
+.icon-btn{background:none;border:0;cursor:pointer;padding:8px;border-radius:50%;color:var(--ink);display:grid;place-items:center}
+.icon-btn:hover{background:var(--cream)}
+.d-body{flex:1;overflow-y:auto;padding:20px 24px}
+.empty{text-align:center;padding:60px 10px;color:var(--muted)}
+.empty h4{font:600 1.4rem 'Playfair Display';color:var(--green);margin:14px 0 6px}
+.empty svg{width:54px;height:54px;color:var(--orange);opacity:.8}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .t{width:64px;height:64px;border-radius:14px;overflow:hidden}
+.line b{display:block;font-size:.95rem;line-height:1.3}
+.line small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:4px;margin-top:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;color:var(--green)}
+.qty button:hover{border-color:var(--green)}
+.qty button.rm{width:auto;height:auto;border:0;background:none;border-radius:0}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+.rm{background:none;border:0;color:var(--orange);cursor:pointer;font:500 .82rem 'DM Sans';text-decoration:underline;padding:6px}
+.line .lt{text-align:right;font-weight:600}
+.form{margin-top:24px;display:grid;gap:14px}
+.form h4{font:600 1.15rem 'Playfair Display';color:var(--green)}
+label{font-size:.86rem;font-weight:500;display:grid;gap:6px}
+input[type=text],input[type=tel],textarea{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:#fff}
+input.bad,textarea.bad{border-color:#b3261e}
+.err{color:#b3261e;font-size:.8rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{display:block;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:500}
+.seg input:checked+span{background:var(--green);color:#fff;border-color:var(--green)}
+.seg input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.d-foot{padding:18px 24px;border-top:1px solid var(--line);background:#fff}
+.total{display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;margin-bottom:6px}
+.total b{font:600 1.4rem 'Playfair Display';color:var(--green)}
+.note{font-size:.78rem;color:var(--muted);margin:8px 0 12px}
+.d-foot .btn{width:100%}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--green);color:#fff;padding:12px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:120;pointer-events:none;font-size:.92rem;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .hero-grid,.story-grid,.contact-box{grid-template-columns:1fr}
+ .why-grid{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+ .gal>div:nth-child(1){grid-column:span 2}.gal>div:nth-child(5){grid-column:span 1}
+ .f-grid{grid-template-columns:1fr 1fr}.f-grid>div:first-child{grid-column:span 2}
+ .hero-img{max-width:480px;margin:0 auto}.float{left:8px}
+}
+@media(max-width:820px){
+ .burger{display:block}
+ .links{position:absolute;top:72px;left:0;right:0;background:var(--ivory);flex-direction:column;align-items:flex-start;padding:10px 4% 24px;gap:0;border-bottom:1px solid var(--line);display:none}
+ .links.on{display:flex}
+ .links a.l{padding:14px 0;width:100%;border-bottom:1px solid var(--line)}
+ .nav-order{display:none}
+}
+@media(max-width:560px){
+ .logo{font-size:1rem;letter-spacing:.06em}
+ section{padding:68px 0}
+ .contact-box{padding:34px 24px}
+ .why-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .hero-btns .btn{width:100%}
+ .story .imgs>div:nth-child(2){margin-top:20px}
+ .f-grid{grid-template-columns:1fr}.f-grid>div:first-child{grid-column:auto}
+}
+/* ---- mobile polish ---- */
+@media(max-width:820px){
+ .links{max-height:calc(100dvh - 72px);overflow-y:auto}
+ .cart-btn{padding:10px 14px}
+ .burger{padding:10px;margin-right:-6px}
+ .hero{padding:44px 0 64px!important}
+ .sec-head{margin-bottom:32px}
+ .story .imgs>div{aspect-ratio:4/5}
+}
+@media(max-width:560px){
+ .nav{height:64px}
+ .links{top:64px;max-height:calc(100dvh - 64px)}
+ .links a.l{padding:16px 0;font-size:1rem}
+ .wrap{width:calc(100% - 32px)}
+ .hero h1{font-size:clamp(2.1rem,10vw,2.6rem);margin-bottom:16px}
+ .hero p.lead{font-size:1rem;margin-bottom:24px}
+ .hero-grid{gap:36px}
+ .hero-img{width:100%;max-width:none}
+ .hero-img .pic{border-radius:140px 140px var(--r) var(--r)}
+ .float{left:12px;right:12px;bottom:16px;max-width:none;padding:12px 16px;animation:none}
+ .btn{padding:14px 22px;min-height:48px}
+ .sec-head h2{font-size:1.75rem}
+ .filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -16px 26px;padding:2px 16px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .chip{flex:0 0 auto;white-space:nowrap;padding:11px 18px}
+ .grid{gap:20px}
+ .card .body{padding:18px}
+ .card .btn{min-height:44px}
+ .gal{grid-auto-rows:140px;gap:10px}
+ .story-grid{gap:36px}
+ .why-grid{gap:26px}
+ .contact-box{border-radius:24px;padding:30px 20px;gap:28px}
+ .contact-box dd{overflow-wrap:anywhere}
+ footer{padding:48px 0 24px}
+ .f-grid{gap:28px}
+ .d-head{padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+ .d-body{padding:16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .d-foot{padding:14px 16px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ .line{grid-template-columns:56px 1fr auto;gap:10px}
+ .line .t{width:56px;height:56px}
+ .qty button{width:40px;height:40px}
+ .qty button.rm{width:auto;height:auto;padding:8px}
+ input[type=text],input[type=tel],textarea{font-size:16px;padding:14px}
+ .seg span{padding:14px 12px}
+ .toast{bottom:max(20px,env(safe-area-inset-bottom));width:max-content}
+}
+@media(max-width:380px){
+ .logo{font-size:.88rem;letter-spacing:.03em}
+ .cart-btn{padding:9px 11px}
+ .hero h1{font-size:2rem}
+ .gal{grid-auto-rows:120px}
+}
+@supports not (height:100dvh){
+ .drawer{height:100%}
+}
+.drawer{height:100dvh}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="cfgWarn" class="warn hide" role="alert">Online ordering is not available just yet. Please check back soon.</div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#home" class="logo" id="navLogo" aria-label="Home"></a>
+  <nav class="links" id="links" aria-label="Main"></nav>
+  <div class="nav-right">
+   <button class="btn btn-primary cart-btn" id="openCart" aria-label="Open order cart">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+    <span class="nav-order" id="navOrder">Order Now</span> <span class="badge" id="cartCount">0</span>
+   </button>
+   <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+   </button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home" style="padding-top:70px">
+ <div class="wrap hero-grid">
+  <div class="reveal in">
+   <p class="eyebrow" id="hEyebrow"></p>
+   <h1 id="hTitle"></h1>
+   <p class="lead" id="hText"></p>
+   <div class="hero-btns"><a class="btn btn-primary" id="hBtn1"></a><a class="btn btn-ghost" id="hBtn2"></a></div>
+  </div>
+  <div class="hero-img reveal in">
+   <div class="pic"><div class="ph" data-name="Featured meal"><img id="heroImg" alt="" loading="eager"></div></div>
+   <div class="float" id="hBadge"><strong></strong></div>
+  </div>
+ </div>
+</section>
+
+<section id="intro">
+ <div class="wrap story-grid">
+  <div class="reveal in"><p class="eyebrow" id="iEyebrow"></p><h2 id="iHead"></h2><p id="iText" style="margin-top:18px;color:var(--muted)"></p><p id="iText2" style="margin-top:14px;color:var(--muted)"></p><p><a class="btn btn-primary" id="iBtn" style="margin-top:18px"></a></p></div>
+  <div class="reveal in" style="border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4"><div class="ph" data-name="Our food" style="height:100%"><img id="iImg" alt="" loading="lazy"></div></div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="sec-head reveal in"><p class="eyebrow" id="mEyebrow"></p><h2 id="mHead"></h2><p id="mText"></p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter menu"></div>
+  <div class="grid" id="menuGrid"><p class="empty-note">Loading menu…</p></div>
+ </div>
+</section>
+
+<section class="story" id="story">
+ <div class="wrap story-grid">
+  <div class="imgs reveal in">
+   <div><div class="ph" data-name="Our food"><img id="st1" alt="" loading="lazy"></div></div>
+   <div><div class="ph" data-name="Our food"><img id="st2" alt="" loading="lazy"></div></div>
+  </div>
+  <div class="reveal in"><p class="eyebrow" id="aEyebrow"></p><h2 id="aHead"></h2><div id="aText"></div><p><a class="btn btn-light" id="aBtn" style="margin-top:12px"></a></p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="wrap">
+  <div class="sec-head reveal in"><p class="eyebrow" id="gEyebrow"></p><h2 id="gHead"></h2></div>
+  <div class="gal reveal in" id="gal"></div>
+ </div>
+</section>
+
+<section class="why" id="why">
+ <div class="wrap">
+  <div class="sec-head reveal in"><p class="eyebrow" id="wEyebrow"></p><h2 id="wHead"></h2></div>
+  <div class="why-grid reveal in" id="whyGrid"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="contact-box reveal in">
+   <div>
+    <p class="eyebrow" style="color:#e8935c" id="cEyebrow"></p>
+    <h2 id="cHead"></h2>
+    <p style="margin-bottom:26px" id="cText"></p>
+    <dl id="cList"></dl>
+   </div>
+   <div class="contact-cta">
+    <a href="#" class="btn btn-primary" data-wa>Order on WhatsApp</a>
+    <button class="btn btn-light" id="openCart2">View my order</button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="f-grid">
+   <div><a href="#home" class="logo" id="footLogo"></a><p style="margin-top:12px;max-width:300px" id="fDesc"></p></div>
+   <div><h4>Quick links</h4><ul id="fLinks"></ul></div>
+   <div><h4>Contact</h4><ul id="fContact"></ul></div>
+  </div>
+  <p class="copy" id="fCopy"></p>
+ </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Your order">
+ <div class="d-head"><h3 id="cartHead">Your Order</h3><button class="icon-btn" id="closeCart" aria-label="Close cart"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="d-body" id="dBody"></div>
+ <div class="d-foot hide" id="dFoot">
+  <div class="total"><span>Total</span><b id="total">&#8358;0</b></div>
+  <p class="note">This opens WhatsApp with your order prefilled. You still need to press Send there, and your order is only received once you do.</p>
+  <button class="btn btn-primary" id="sendBtn">Send Order on WhatsApp</button>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*SHARED:BEGIN (identical in admin.html and index.html)*/
+const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const clone=x=>JSON.parse(JSON.stringify(x));
+function merge(d,o){if(!isO(d))return o===undefined||o===null?d:o;const r={};for(const k in d)r[k]=merge(d[k],isO(o)?o[k]:undefined);if(isO(o))for(const k in o)if(!(k in r))r[k]=o[k];return r}
+const DS={name:"MIDE AFFORDABLES",shortName:"MIDE AFFORDABLES",logo:"",tagline:"Good food. Beautifully made.",description:"{name} serves delicious, satisfying Nigerian meals prepared with care. Order on WhatsApp.",colors:{primary:"#14392b",accent:"#c4561d",cream:"#f6f0e3"},phone:"",whatsapp:"2349115847106",email:"",location:"",hours:"",instagram:"",facebook:"",tiktok:""};
+const DC={
+nav:{labels:{home:"Home",menu:"Our Menu",about:"About Us",gallery:"Gallery",contact:"Contact"},visible:{home:true,menu:true,about:true,gallery:true,contact:true},orderText:"Order Now"},
+hero:{visible:true,eyebrow:"Nigerian kitchen · Made with care",title:"Good Food. *Beautifully* Made.",text:"{name} serves rich, satisfying Nigerian meals, from smoky jollof to loaded pasta, cooked with quality ingredients and delivered to your door or ready for pickup.",image:"",bgImage:"",btn1Text:"Explore Our Menu",btn1Link:"#menu",btn2Text:"Order on WhatsApp",btn2Link:"whatsapp",badge:"Cooked fresh to order"},
+intro:{visible:true,heading:"Affordable meals, made properly",text:"At {name}, great food should not cost a fortune. We cook generous, flavourful Nigerian plates at prices that make sense.",text2:"Browse the menu, build your order and send it to us on WhatsApp. Delivery or pickup, whichever suits you.",image:"",btnText:"See the menu",btnLink:"#menu"},
+menu:{heading:"Meals worth coming back for",text:"Pick your favourites, build your order and send it straight to us on WhatsApp."},
+about:{visible:true,heading:"Food that feels like it was made just for you",text:"{name} began with a simple belief: a good meal should be delicious, filling and prepared with real care. Every pot is cooked with attention to seasoning, texture and freshness.\n\nFrom everyday favourites like jollof and fried rice to comforting local plates, we keep the menu honest and the flavours generous, so each order feels like a proper sit-down meal wherever you are.",image:"",image2:"",btnText:"See what we are serving",btnLink:"#menu"},
+why:{visible:true,heading:"Simple promises, done well",items:[
+{icon:"flame",title:"Freshly prepared",text:"Meals are cooked with care so they reach you hot and full of flavour.",visible:true},
+{icon:"star",title:"Great taste",text:"Bold, well-balanced seasoning in every plate, from stew to sauce.",visible:true},
+{icon:"leaf",title:"Quality ingredients",text:"We choose ingredients carefully because good food starts at the source.",visible:true},
+{icon:"coin",title:"Affordable prices",text:"Satisfying portions at prices that respect your pocket.",visible:true},
+{icon:"chat",title:"Convenient ordering",text:"Build your order here and send it on WhatsApp. Delivery or pickup.",visible:true}]},
+gallery:{visible:true,heading:"A taste of the table",items:[]},
+contact:{heading:"Ready to eat? Let us know.",text:"Order directly on WhatsApp, or reach out with any questions.",mapLink:""},
+footer:{text:"",copyright:"All rights reserved."}};
+function normS(raw){raw=isO(raw)?raw:{};const o={...raw};if(o.businessName&&!o.name)o.name=o.businessName;if(o.whatsappNumber&&!o.whatsapp)o.whatsapp=o.whatsappNumber;if(isO(o.social))for(const k of["instagram","facebook","tiktok"])if(o.social[k]&&!o[k])o[k]=o.social[k];const s=merge(DS,o);if(!s.name)s.name=DS.name;return s}
+function normC(raw){raw=isO(raw)?raw:{};const o=clone(raw),L={...o};
+ if(typeof o.about==='string')L.about={text:o.about};
+ if(Array.isArray(o.gallery))L.gallery={items:o.gallery};
+ if(Array.isArray(o.why))L.why={items:o.why};
+ if(typeof o.footer==='string')L.footer={copyright:o.footer};
+ if(o.heroTitle||o.heroText||o.heroImage)L.hero={...(isO(o.hero)?o.hero:{}),...(o.heroTitle?{title:o.heroTitle}:{}),...(o.heroText?{text:o.heroText}:{}),...(o.heroImage?{bgImage:o.heroImage}:{})};
+ const c=clone(merge(DC,L));
+ c.gallery.items=(c.gallery.items||[]).map(g=>typeof g==='string'?{src:g,caption:'',visible:true}:{caption:'',visible:true,...g}).filter(g=>g.src);
+ c.why.items=(c.why.items||[]).map(w=>({icon:'check',visible:true,...w}));
+ return c}
+const tok=(s,st)=>String(s==null?'':s).replace(/\{name\}/g,st.name).replace(/\{short\}/g,st.shortName||st.name);
+/*SHARED:END*/
+
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
+const DEFAULT_MENU = [
+ {id:"m1",name:"Jollof Rice & Chicken",description:"Smoky party-style jollof served with juicy grilled chicken.",price:3500,category:"Rice",image:IMG("photo-1604329760661-e71dc83f8f26"),available:true},
+ {id:"m2",name:"Fried Rice & Chicken",description:"Colourful veggie-packed fried rice with tender chicken.",price:3500,category:"Rice",image:IMG("photo-1512058564366-18510be2db19"),available:true},
+ {id:"m3",name:"Loaded Pasta & Chicken",description:"Rich, saucy pasta piled high with seasoned chicken.",price:3500,category:"Pasta",image:IMG("photo-1621996346565-e3dbc646d9a9"),available:true},
+ {id:"m4",name:"Loaded Pasta & Turkey",description:"Our loaded pasta with a generous portion of turkey.",price:6000,category:"Pasta",image:IMG("photo-1473093295043-cdd812d0e601"),available:true},
+ {id:"m5",name:"Rice & Local Stew (Pomo & Egg)",description:"White rice with homestyle stew, soft pomo and boiled egg.",price:1500,category:"Local Favourites",image:IMG("photo-1455619452474-d2be8b1e70cd"),available:true},
+ {id:"m6",name:"Swallow & Soup of Choice",description:"Smooth swallow with a soup of your choice. Tell us in the notes.",price:2000,category:"Local Favourites",image:IMG("photo-1547592180-85f173990554"),available:true},
+ {id:"m7",name:"Yam & Egg Sauce",description:"Golden fried yam with freshly made peppery egg sauce.",price:2000,category:"Breakfast & Sauce",image:IMG("photo-1525351484163-7529414344d8"),available:true},
+ {id:"m8",name:"Rice & Sauce with Chicken",description:"Fluffy rice with rich tomato sauce and seasoned chicken.",price:2500,category:"Rice",image:IMG("photo-1565299624946-b28f40a0ae38"),available:true},
+ {id:"m9",name:"Village/Native Rice with Fried Fish",description:"Earthy native rice with crispy fried fish.",price:3000,category:"Rice",image:IMG("photo-1498837167922-ddd27525d352"),available:true}
+];
+/* ---------- Data layer: shares localStorage keys with admin.html ---------- */
+const KEYS = { menu:"mide_menu", settings:"mide_settings", content:"mide_content", cart:"mide_cart" };
+const OLD = { menu:"mide_menu_v1", settings:"mide_settings_v1", cart:"mide_cart_v1" }; // read-only migration
+const DEF_IMG = Object.fromEntries(DEFAULT_MENU.map(m=>[m.name,m.image]));
+const lj = k => { try{ const r=localStorage.getItem(k); return r?JSON.parse(r):null; }catch(e){ return null; } };
+let menu=[], settings=normS({}), content=normC({}), cart=[];
+function loadAll(){
+ let m = lj(KEYS.menu);
+ if(!Array.isArray(m)){ // nothing saved yet: migrate old data or seed defaults (never overwrites existing)
+  const old = lj(OLD.menu); m = Array.isArray(old)?old:DEFAULT_MENU;
+  try{ localStorage.setItem(KEYS.menu, JSON.stringify(m)); }catch(e){}
+ }
+ menu = m.filter(x=>x && x.id && x.name);
+ settings = normS(lj(KEYS.settings) || lj(OLD.settings));
+ content = normC(lj(KEYS.content));
+ const c = lj(KEYS.cart) || lj(OLD.cart); cart = Array.isArray(c)?c:[];
+}
+loadAll();
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const naira = n => "\u20A6" + Number(n||0).toLocaleString("en-NG");
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N = () => settings.name, SH = () => settings.shortName || settings.name;
+const T = s => tok(s, settings);
+const waNumber = () => String(settings.whatsapp||"").replace(/\D/g,"");
+const waReady = () => /^[1-9]\d{7,14}$/.test(waNumber());
+const imgOf = m => (m && m.image) || (m && DEF_IMG[m.name]) || "";
+const saveCart = () => { try{ localStorage.setItem(KEYS.cart, JSON.stringify(cart)); }catch(e){} };
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("on"),2200); }
+function imgTag(src, alt, name, eager){
+ return `<div class="ph" data-name="${esc(name)}"><img src="${esc(src)}" alt="${esc(alt)}" ${eager?"":'loading="lazy"'}></div>`;
+}
+function wireImages(root){
+ root.querySelectorAll(".ph img").forEach(img=>{
+  const fail=()=>img.parentElement.classList.add("fb");
+  img.addEventListener("error",fail);
+  if(img.complete && img.naturalWidth===0 && img.getAttribute("src")) fail();
+  if(!img.getAttribute("src")) fail();
+ });
+}
+const heading = s => esc(T(s)).replace(/\*(.+?)\*/g,"<em>$1</em>");
+const paras = s => T(s).split(/\n\s*\n/).filter(p=>p.trim()).map(p=>`<p>${esc(p.trim())}</p>`).join("");
+function shade(hex,p){ const n=parseInt(hex.slice(1),16); const f=c=>Math.max(0,Math.min(255,Math.round(c*(1+p)))); return "#"+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join(""); }
+function setLink(a, link, text){
+ if(!a) return; link=String(link||"").trim(); a.textContent=T(text);
+ a.removeAttribute("data-wa"); a.removeAttribute("data-cart"); a.removeAttribute("target"); a.removeAttribute("rel");
+ if(link==="whatsapp"){ a.href="#"; a.setAttribute("data-wa",""); }
+ else if(link==="cart"){ a.href="#"; a.setAttribute("data-cart",""); }
+ else if(/^https?:\/\//i.test(link)){ a.href=link; a.target="_blank"; a.rel="noopener"; }
+ else if(/^#[\w-]+$/.test(link)){ a.href=link; }
+ else a.href="#menu";
+}
+function setImgEl(sel, src, alt){ const el=$(sel); if(!el) return; const box=el.parentElement; box.classList.remove("fb"); el.alt=alt||""; if(src){ el.src=src; } else { el.removeAttribute("src"); box.classList.add("fb"); } el.onerror=()=>box.classList.add("fb"); }
+const show = (sel,on) => { const e=$(sel); if(e) e.classList.toggle("hide",!on); };
+const logoHTML = () => (settings.logo?`<img src="${esc(settings.logo)}" alt="" style="height:36px;width:auto;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:10px">`:"") + `<span>${esc(SH())}</span>`;
+
+/* ---------- Render everything from saved data ---------- */
+function renderSite(){
+ const c=content, s=settings, r=document.documentElement.style;
+ r.setProperty("--green",s.colors.primary); r.setProperty("--green2",shade(s.colors.primary,.25));
+ r.setProperty("--orange",s.colors.accent); r.setProperty("--orange2",shade(s.colors.accent,-.15)); r.setProperty("--cream",s.colors.cream);
+ const desc = T(s.description) || (N()+" – order delicious meals online.");
+ document.title = N() + (s.tagline?" | "+T(s.tagline):"");
+ const meta=(sel,attr,val)=>{ let e=document.head.querySelector(sel); if(!e){ e=document.createElement("meta"); const m=sel.match(/\[(\w+:?\w*)="([^"]+)"\]/); e.setAttribute(m[1],m[2]); document.head.append(e);} e.setAttribute(attr,val); };
+ meta('meta[name="description"]',"content",desc); meta('meta[property="og:title"]',"content",document.title); meta('meta[property="og:description"]',"content",desc); meta('meta[property="og:type"]',"content","restaurant");
+ if(c.hero.image||c.hero.bgImage) meta('meta[property="og:image"]',"content",(c.hero.image||c.hero.bgImage).startsWith("http")?(c.hero.image||c.hero.bgImage):"");
+ $("#navLogo").innerHTML=logoHTML(); $("#footLogo").innerHTML=logoHTML(); $("#navLogo").setAttribute("aria-label",N()+" home");
+ // nav
+ const nv=[["home","#home"],["menu","#menu"],["about","#story"],["gallery","#gallery"],["contact","#contact"]];
+ $("#links").innerHTML=nv.filter(([k])=>c.nav.visible[k]!==false).map(([k,h])=>`<a class="l" href="${h}">${esc(T(c.nav.labels[k]))}</a>`).join("");
+ $("#fLinks").innerHTML=nv.filter(([k])=>c.nav.visible[k]!==false).map(([k,h])=>`<li><a href="${h}">${esc(T(c.nav.labels[k]))}</a></li>`).join("");
+ $("#navOrder").textContent=T(c.nav.orderText)||"Order Now"; $("#cartHead").textContent="Your "+SH()+" Order";
+ // hero
+ const h=c.hero; show("#home",h.visible!==false);
+ $("#hEyebrow").textContent=T(h.eyebrow); show("#hEyebrow",!!h.eyebrow);
+ $("#hTitle").innerHTML=heading(h.title); $("#hText").textContent=T(h.text);
+ setLink($("#hBtn1"),h.btn1Link,h.btn1Text); show("#hBtn1",!!h.btn1Text); setLink($("#hBtn2"),h.btn2Link,h.btn2Text); show("#hBtn2",!!h.btn2Text);
+ $("#hBadge strong").textContent=T(h.badge); show("#hBadge",!!h.badge);
+ setImgEl("#heroImg", h.image||DEF_IMG["Jollof Rice & Chicken"], "Featured meal from "+N());
+ const hs=$("#home"); hs.style.background = h.bgImage ? `linear-gradient(rgba(252,250,244,.9),rgba(252,250,244,.9)),url("${String(h.bgImage).replace(/"/g,"%22")}") center/cover` : "";
+ // intro
+ const i=c.intro; show("#intro",i.visible!==false); $("#iEyebrow").textContent=T(settings.tagline||"");
+ $("#iHead").textContent=T(i.heading); $("#iText").textContent=T(i.text); $("#iText2").textContent=T(i.text2); show("#iText2",!!i.text2);
+ setLink($("#iBtn"),i.btnLink,i.btnText); show("#iBtn",!!i.btnText); setImgEl("#iImg", i.image||DEF_IMG["Fried Rice & Chicken"], "Food from "+N());
+ // menu heading
+ $("#mEyebrow").textContent=T(c.nav.labels.menu); $("#mHead").textContent=T(c.menu.heading); $("#mText").textContent=T(c.menu.text);
+ // about
+ const a=c.about; show("#story",a.visible!==false); $("#aEyebrow").textContent=T(c.nav.labels.about); $("#aHead").textContent=T(a.heading); $("#aText").innerHTML=paras(a.text);
+ setLink($("#aBtn"),a.btnLink,a.btnText); show("#aBtn",!!a.btnText);
+ setImgEl("#st1", a.image||DEF_IMG["Fried Rice & Chicken"], "Food from "+N()); setImgEl("#st2", a.image2||DEF_IMG["Village/Native Rice with Fried Fish"], "Food from "+N());
+ // why
+ const ICONS={flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5c0-1 1-1.8 3-1.8s3 .8 3 1.9-1 1.6-3 2-3 .9-3 2 1 1.9 3 1.9 3-.8 3-1.8M12 6v2M12 16v2"/>',chat:'<path d="M20 12a8 8 0 01-11.8 7L4 20l1.1-4A8 8 0 1120 12z"/>',check:'<path d="M20 6L9 17l-5-5"/>',truck:'<path d="M2 7h11v9H2zM13 10h5l3 3v3h-8M6 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'};
+ const w=c.why; const wi=w.items.filter(x=>x.visible!==false);
+ show("#why",w.visible!==false&&wi.length>0); $("#wEyebrow").textContent="Why choose "+SH(); $("#wHead").textContent=T(w.heading);
+ $("#whyGrid").innerHTML=wi.map((x,k)=>`<div class="why-item"><div class="n">${ICONS[x.icon]?`<svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true">${ICONS[x.icon]}</svg>`:String(k+1).padStart(2,"0")}</div><h3>${esc(T(x.title))}</h3><p>${esc(T(x.text))}</p></div>`).join("");
+ $("#whyGrid").style.gridTemplateColumns=`repeat(${Math.min(Math.max(wi.length,1),4)},1fr)`;
+ // gallery (admin images, else dish photos from the menu)
+ const g=c.gallery; let gi=g.items.filter(x=>x.visible!==false).map(x=>({src:x.src,cap:x.caption}));
+ if(!gi.length) gi=menu.filter(m=>m.available!==false&&m.visible!==false).slice(0,5).map(m=>({src:imgOf(m),cap:m.name})).filter(x=>x.src);
+ show("#gallery",g.visible!==false&&gi.length>0); $("#gEyebrow").textContent=T(c.nav.labels.gallery); $("#gHead").textContent=T(g.heading);
+ $("#gal").innerHTML=gi.map(x=>`<div>${imgTag(x.src,(x.cap||"Food from "+N()),x.cap||N())}${x.cap?`<span class="cap" style="position:absolute;left:12px;bottom:10px;color:#fff;font-size:.85rem;text-shadow:0 1px 6px #0009">${esc(x.cap)}</span>`:""}</div>`).join("");
+ $("#gal").querySelectorAll(":scope>div").forEach(d=>d.style.position="relative"); wireImages($("#gal"));
+ // contact
+ $("#cEyebrow").textContent=T(c.nav.labels.contact); $("#cHead").textContent=T(c.contact.heading); $("#cText").textContent=T(c.contact.text);
+ const url=u=>/^https?:\/\//i.test(u||"");
+ const rows=[]; const add=(k,v)=>rows.push([k,v]);
+ if(s.phone) add("Phone",`<a href="tel:${esc(s.phone.replace(/[^\d+]/g,""))}">${esc(s.phone)}</a>`);
+ if(waReady()) add("WhatsApp",`<a href="#" data-wa>Chat with us on WhatsApp</a>`);
+ if(s.email) add("Email",`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`);
+ if(s.location) add("Location",esc(s.location)+(url(c.contact.mapLink)?` · <a href="${esc(c.contact.mapLink)}" target="_blank" rel="noopener" style="text-decoration:underline">Map</a>`:""));
+ if(s.hours) add("Opening hours",esc(s.hours));
+ const soc=[["Instagram",s.instagram],["Facebook",s.facebook],["TikTok",s.tiktok]].filter(([,u])=>url(u));
+ if(soc.length) add("Social",soc.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:underline;margin-right:12px">${n}</a>`).join(""));
+ $("#cList").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+ $("#fContact").innerHTML=rows.filter(r=>r[0]!=="WhatsApp").map(([k,v])=>`<li>${v}</li>`).join("")||"<li>Contact details coming soon</li>";
+ // footer
+ $("#fDesc").textContent=T(c.footer.text)||T(s.description);
+ $("#fCopy").innerHTML=`&copy; ${new Date().getFullYear()} ${esc(N())}. ${esc(T(c.footer.copyright))}`;
+ if(!waReady()) $("#cfgWarn").classList.remove("hide"); else $("#cfgWarn").classList.add("hide");
+ renderFilters(); renderMenu(); renderCart();
+}
+/* Pick up saves made in admin.html (same browser) */
+window.addEventListener("storage",e=>{ if(!e.key||e.key.startsWith("mide_")&&e.key!==KEYS.cart){ loadAll(); renderSite(); } });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadAll(); renderSite(); } });
+
+/* ---------- Menu rendering ---------- */
+const pubMenu = () => menu.filter(m=>m.visible!==false);
+let activeCat = "All";
+function renderFilters(){
+ const cats = ["All", ...new Set(pubMenu().map(m=>m.category).filter(Boolean))];
+ if(!cats.includes(activeCat)) activeCat="All";
+ $("#filters").innerHTML = cats.length>2 ? cats.map(c=>`<button class="chip ${c===activeCat?"on":""}" data-cat="${esc(c)}" aria-pressed="${c===activeCat}">${esc(c)}</button>`).join("") : "";
+}
+function renderMenu(){
+ const items = pubMenu().filter(m=>activeCat==="All"||m.category===activeCat);
+ const g = $("#menuGrid");
+ if(!items.length){ g.innerHTML='<p class="empty-note">Our menu is being updated. Please check back soon.</p>'; return; }
+ g.innerHTML = items.map(m=>{ const off=m.available===false; return `
+  <article class="card" style="${off?"opacity:.7":""}">
+   <div class="img">${imgTag(imgOf(m), m.name+" - "+(m.description||""), m.name)}</div>
+   <div class="body">
+    <h3>${esc(m.name)}</h3>
+    <p>${esc(m.description)}</p>
+    <div class="row"><span class="price">${naira(m.price)}</span>
+     ${off?`<button class="btn btn-ghost" disabled aria-disabled="true">Unavailable</button>`:`<button class="btn btn-primary" data-add="${esc(m.id)}">Add to Order</button>`}</div>
+   </div>
+  </article>`; }).join("");
+ wireImages(g);
+}
+$("#filters").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(!b) return; activeCat=b.dataset.cat; renderFilters(); renderMenu(); });
+$("#menuGrid").addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; addToCart(b.dataset.add); });
+
+/* ---------- Cart ---------- */
+function addToCart(id){
+ const m = menu.find(x=>x.id===id); if(!m || m.available===false) return toast("Sorry, that meal is currently unavailable.");
+ const ex = cart.find(c=>c.id===id);
+ if(ex) ex.qty++; else cart.push({id, qty:1});
+ saveCart(); renderCart(); toast(m.name+" added to your order");
+}
+function setQty(id, d){
+ const c = cart.find(x=>x.id===id); if(!c) return;
+ c.qty += d;
+ if(c.qty<=0) cart = cart.filter(x=>x.id!==id);
+ saveCart(); renderCart();
+}
+function removeItem(id){ cart = cart.filter(x=>x.id!==id); saveCart(); renderCart(); }
+function cartLines(){
+ // Prices come from the current menu, so admin updates apply; items no longer on the menu are dropped.
+ return cart.map(c=>{ const m=menu.find(x=>x.id===c.id&&x.available!==false); return m?{...m,qty:c.qty,image:imgOf(m)}:null; }).filter(Boolean);
+}
+const total = () => cartLines().reduce((s,l)=>s+l.price*l.qty,0);
+const count = () => cartLines().reduce((s,l)=>s+l.qty,0);
+
+let formState = {name:"",phone:"",mode:"delivery",address:"",notes:""};
+function renderCart(){
+ cart = cart.filter(c=>menu.some(m=>m.id===c.id&&m.available!==false)); saveCart();
+ const lines = cartLines();
+ $("#cartCount").textContent = count();
+ const body=$("#dBody"), foot=$("#dFoot");
+ if(!lines.length){
+  foot.classList.add("hide");
+  body.innerHTML = `<div class="empty"><svg class="ic" viewBox="0 0 24 24"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><h4>Your order is empty</h4><p>Add a meal from our menu and it will appear here.</p><p><button class="btn btn-primary" style="margin-top:18px" data-close-go>Browse the menu</button></p></div>`;
+  return;
+ }
+ foot.classList.remove("hide");
+ $("#total").textContent = naira(total());
+ if(body.querySelector("#orderForm")) formState = readForm();
+ body.innerHTML = lines.map(l=>`
+  <div class="line">
+   <div class="t">${imgTag(l.image,l.name,l.name)}</div>
+   <div><b>${esc(l.name)}</b><small>${naira(l.price)} each</small>
+    <div class="qty"><button data-dec="${esc(l.id)}" aria-label="Decrease quantity of ${esc(l.name)}">&minus;</button><span>${l.qty}</span><button data-inc="${esc(l.id)}" aria-label="Increase quantity of ${esc(l.name)}">+</button><button class="rm" data-rm="${esc(l.id)}">Remove</button></div></div>
+   <div class="lt">${naira(l.price*l.qty)}</div>
+  </div>`).join("") + `
+  <form class="form" id="orderForm" novalidate>
+   <h4>Your details</h4>
+   <label>Full name<input type="text" id="fName" autocomplete="name" value="${esc(formState.name)}" placeholder="Your name"><span class="err" id="eName"></span></label>
+   <label>Phone number<input type="tel" id="fPhoneIn" autocomplete="tel" value="${esc(formState.phone)}" placeholder="e.g. 0801 234 5678"><span class="err" id="ePhone"></span></label>
+   <div><div style="font-size:.86rem;font-weight:500;margin-bottom:6px">Delivery or pickup</div>
+    <div class="seg"><label><input type="radio" name="mode" value="delivery" ${formState.mode==="delivery"?"checked":""}><span>Delivery</span></label>
+    <label><input type="radio" name="mode" value="pickup" ${formState.mode==="pickup"?"checked":""}><span>Pickup</span></label></div></div>
+   <label id="addrWrap" class="${formState.mode==="delivery"?"":"hide"}">Delivery address<textarea id="fAddr" rows="2" placeholder="House number, street, area">${esc(formState.address)}</textarea><span class="err" id="eAddr"></span></label>
+   <label>Special instructions (optional)<textarea id="fNotes" rows="2" placeholder="e.g. soup choice, less pepper">${esc(formState.notes)}</textarea></label>
+  </form>
+  <div style="margin-top:22px"><h4 style="font:600 1.15rem 'Playfair Display';color:var(--green)">Review</h4>
+   <p class="note" style="margin-top:6px">${lines.length} item type${lines.length>1?"s":""}, ${count()} meal${count()>1?"s":""} in total. Check everything above before sending.</p></div>`;
+ wireImages(body);
+}
+function readForm(){
+ const f=$("#orderForm"); if(!f) return formState;
+ return {name:$("#fName").value,phone:$("#fPhoneIn").value,mode:(f.querySelector('input[name=mode]:checked')||{}).value||"delivery",address:$("#fAddr").value,notes:$("#fNotes").value};
+}
+$("#dBody").addEventListener("click",e=>{
+ const t=e.target;
+ if(t.closest("[data-inc]")) return setQty(t.closest("[data-inc]").dataset.inc,1);
+ if(t.closest("[data-dec]")) return setQty(t.closest("[data-dec]").dataset.dec,-1);
+ if(t.closest("[data-rm]")) return removeItem(t.closest("[data-rm]").dataset.rm);
+ if(t.closest("[data-close-go]")){ closeCart(); location.hash="#menu"; }
+});
+$("#dBody").addEventListener("change",e=>{
+ if(e.target.name==="mode"){
+  formState=readForm();
+  $("#addrWrap").classList.toggle("hide", formState.mode!=="delivery");
+ }
+});
+$("#dBody").addEventListener("input",()=>{ formState=readForm(); });
+
+/* ---------- Validation & WhatsApp ---------- */
+function validate(){
+ const d=readForm(); let ok=true;
+ const set=(id,eid,msg)=>{ $(eid).textContent=msg||""; $(id).classList.toggle("bad",!!msg); if(msg) ok=false; };
+ set("#fName","#eName", d.name.trim().length<2 ? "Please enter your name." : "");
+ const digits=d.phone.replace(/\D/g,"");
+ set("#fPhoneIn","#ePhone", digits.length<10||digits.length>15 ? "Enter a valid phone number." : "");
+ set("#fAddr","#eAddr", d.mode==="delivery" && d.address.trim().length<5 ? "Please enter your delivery address." : "");
+ if(!ok){ const first=$("#orderForm .bad"); if(first) first.focus(); }
+ return ok ? d : null;
+}
+function buildMessage(d){
+ const lines=cartLines();
+ const items=lines.map((l,i)=>`${i+1}. ${l.name}\n   ${l.qty} x ${naira(l.price)} = ${naira(l.price*l.qty)}`).join("\n");
+ return [
+  `*${N()} - New Order*`,
+  ``,
+  `*Customer:* ${d.name.trim()}`,
+  `*Phone:* ${d.phone.trim()}`,
+  `*Order type:* ${d.mode==="delivery"?"Delivery":"Pickup"}`,
+  d.mode==="delivery" ? `*Address:* ${d.address.trim()}` : null,
+  ``,
+  `*Items*`,
+  items,
+  ``,
+  `*Total: ${naira(total())}*`,
+  ``,
+  `*Special instructions:* ${d.notes.trim()||"None"}`
+ ].filter(x=>x!==null).join("\n");
+}
+$("#sendBtn").addEventListener("click",()=>{
+ if(!cartLines().length) return;
+ if(!waReady()){ toast("WhatsApp ordering is not available yet."); $("#cfgWarn").classList.remove("hide"); return; }
+ const d=validate(); if(!d) return;
+ const url=`https://wa.me/${waNumber()}?text=${encodeURIComponent(buildMessage(d))}`;
+ const w=window.open(url,"_blank","noopener");
+ if(!w) location.href=url;
+ toast("WhatsApp opened. Press Send there to place your order.");
+});
+document.addEventListener("click",e=>{
+ const w=e.target.closest("[data-wa]"), ct=e.target.closest("[data-cart]");
+ if(ct){ e.preventDefault(); openCart(); return; }
+ if(!w) return; e.preventDefault();
+ if(!waReady()){ toast("WhatsApp ordering is not available yet."); $("#cfgWarn").classList.remove("hide"); return; }
+ window.open(`https://wa.me/${waNumber()}?text=${encodeURIComponent("Hello "+N()+", I would like to place an order.")}`,"_blank","noopener");
+});
+
+/* ---------- Drawer ---------- */
+function openCart(){ renderCart(); $("#drawer").classList.add("on"); $("#overlay").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; $("#closeCart").focus(); }
+function closeCart(){ $("#drawer").classList.remove("on"); $("#overlay").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+$("#openCart").addEventListener("click",openCart);
+$("#openCart2").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeCart);
+$("#overlay").addEventListener("click",closeCart);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeCart(); closeNav(); } });
+
+/* ---------- Mobile nav ---------- */
+const links=$("#links"), burger=$("#burger");
+function closeNav(){ links.classList.remove("on"); burger.setAttribute("aria-expanded","false"); }
+burger.addEventListener("click",()=>{ const o=links.classList.toggle("on"); burger.setAttribute("aria-expanded",o); });
+links.addEventListener("click",e=>{ if(e.target.closest("a")) closeNav(); });
+
+/* ---------- Scroll reveal ---------- */
+const els=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }),{threshold:.12});
+ els.forEach(el=>io.observe(el));
+}else els.forEach(el=>el.classList.add("in"));
+
+/* ---------- Init ---------- */
+renderSite();
+</script>
+</body>
+</html>
